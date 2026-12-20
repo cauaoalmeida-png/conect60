@@ -1,0 +1,156 @@
+// Banco de dados do Conect60+ (MySQL).
+// Depois de alterar este arquivo:  npm run db:push
+
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "debian-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+// Pessoas que usam o site: idosos, profissionais e administradores
+model Usuario {
+  id                Int      @id @default(autoincrement())
+  nome              String   @db.VarChar(150)
+  email             String?  @unique @db.VarChar(191)
+  telefone          String?  @unique @db.VarChar(20)
+  senhaHash         String?  @db.VarChar(255)
+  googleId          String?  @unique @db.VarChar(64)
+  foto              String?  @db.MediumText
+  pro               Boolean  @default(false)
+  admin             Boolean  @default(false)
+  demo              Boolean  @default(false)
+  ativo             Boolean  @default(true)
+  crefito           String?  @db.VarChar(40)
+  crefitoVerificado Boolean  @default(false)
+  titulo            String?  @db.VarChar(150)
+  resumo            String?  @db.Text
+  dataCriacao       DateTime @default(now())
+  atualizadoEm      DateTime @default(now()) @updatedAt
+
+  sessoes             Sessao[]
+  aulas               Aula[]
+  progressos          Progresso[]
+  avaliacoesFeitas    Avaliacao[]   @relation("AvaliacaoAluno")
+  avaliacoesRecebidas Avaliacao[]   @relation("AvaliacaoProfissional")
+  pedidosSenha        PedidoSenha[]
+
+  @@map("usuarios")
+}
+
+// Login: o navegador guarda um cookie; aqui fica só o hash do token
+model Sessao {
+  id        Int      @id @default(autoincrement())
+  tokenHash String   @unique @db.VarChar(64)
+  usuarioId Int
+  usuario   Usuario  @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  expiraEm  DateTime
+  criadoEm  DateTime @default(now())
+
+  @@index([usuarioId])
+  @@index([expiraEm])
+  @@map("sessoes")
+}
+
+// "Esqueci a senha": o pedido aparece no painel do administrador, que gera um código
+model PedidoSenha {
+  id         Int       @id @default(autoincrement())
+  usuarioId  Int
+  usuario    Usuario   @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  status     String    @default("PENDENTE") @db.VarChar(20) // PENDENTE | CODIGO_GERADO | USADO
+  codigoHash String?   @db.VarChar(64)
+  expiraEm   DateTime?
+  tentativas Int       @default(0)
+  criadoEm   DateTime  @default(now())
+
+  @@index([usuarioId])
+  @@map("pedidos_senha")
+}
+
+// Categorias de exercícios (Yoga suave, Postura...)
+model Categoria {
+  id         Int         @id @default(autoincrement())
+  nome       String      @db.VarChar(80)
+  slug       String      @unique @db.VarChar(80)
+  descricao  String      @db.Text
+  imagem     String      @db.VarChar(255)
+  ordem      Int         @default(0)
+  exercicios Exercicio[]
+
+  @@map("categorias")
+}
+
+model Exercicio {
+  id          Int       @id @default(autoincrement())
+  categoriaId Int
+  categoria   Categoria @relation(fields: [categoriaId], references: [id], onDelete: Cascade)
+  nome        String    @db.VarChar(120)
+  duracao     String    @db.VarChar(30)
+  nivel       String    @db.VarChar(30)
+  passos      Json // lista de textos, um por passo
+  ordem       Int       @default(0)
+
+  @@unique([categoriaId, nome])
+  @@map("exercicios")
+}
+
+// Aulas em vídeo. "destaque" = aparece em "Suas aulas" do idoso
+model Aula {
+  id             Int         @id @default(autoincrement())
+  titulo         String      @db.VarChar(150)
+  duracao        String?     @db.VarChar(30)
+  profissionalId Int?
+  profissional   Usuario?    @relation(fields: [profissionalId], references: [id], onDelete: Cascade)
+  arquivo        String?     @db.VarChar(255) // nome do arquivo dentro da pasta de uploads
+  mime           String?     @db.VarChar(80)
+  tamanho        Int?
+  destaque       Boolean     @default(false)
+  ordem          Int         @default(0)
+  criadoEm       DateTime    @default(now())
+  progressos     Progresso[]
+
+  @@index([profissionalId])
+  @@map("aulas")
+}
+
+// Aulas que cada idoso já concluiu
+model Progresso {
+  id          Int      @id @default(autoincrement())
+  usuarioId   Int
+  usuario     Usuario  @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  aulaId      Int
+  aula        Aula     @relation(fields: [aulaId], references: [id], onDelete: Cascade)
+  concluidaEm DateTime @default(now())
+
+  @@unique([usuarioId, aulaId])
+  @@map("progressos")
+}
+
+// Nota de 1 (não gostei) a 4 (ótimo). Uma avaliação por aluno.
+model Avaliacao {
+  id             Int      @id @default(autoincrement())
+  alunoId        Int      @unique
+  aluno          Usuario  @relation("AvaliacaoAluno", fields: [alunoId], references: [id], onDelete: Cascade)
+  profissionalId Int?
+  profissional   Usuario? @relation("AvaliacaoProfissional", fields: [profissionalId], references: [id], onDelete: SetNull)
+  nota           Int
+  criadoEm       DateTime @default(now())
+
+  @@index([profissionalId])
+  @@map("avaliacoes")
+}
+
+// Mensagens do formulário "Fale com a gente"
+model MensagemContato {
+  id       Int      @id @default(autoincrement())
+  nome     String   @db.VarChar(150)
+  email    String   @db.VarChar(191)
+  mensagem String   @db.Text
+  lida     Boolean  @default(false)
+  criadoEm DateTime @default(now())
+
+  @@map("mensagens_contato")
+}

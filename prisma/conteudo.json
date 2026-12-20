@@ -1,0 +1,194 @@
+{
+  "categorias": [
+    {
+      "nome": "Yoga suave",
+      "slug": "yoga-suave",
+      "imagem": "imagens/ex-yoga.png",
+      "descricao": "Movimentos lentos e respiração tranquila para ganhar calma, equilíbrio e flexibilidade.",
+      "exercicios": [
+        {
+          "nome": "Respiração sentada",
+          "duracao": "3 min",
+          "nivel": "Muito leve",
+          "passos": [
+            "Sente-se com a coluna ereta, apoiada na cadeira.",
+            "Inspire pelo nariz contando até 4.",
+            "Solte o ar pela boca contando até 6. Repita 8 vezes."
+          ]
+        },
+        {
+          "nome": "Postura da montanha",
+          "duracao": "3 min",
+          "nivel": "Leve",
+          "passos": [
+            "Fique em pé, perto de um apoio, com os pés na largura do quadril.",
+            "Alongue o topo da cabeça para cima e deixe os ombros soltos.",
+            "Respire fundo 5 vezes mantendo a postura."
+          ]
+        },
+        {
+          "nome": "Gato e vaca na cadeira",
+          "duracao": "4 min",
+          "nivel": "Leve",
+          "passos": [
+            "Sentado, apoie as mãos nos joelhos.",
+            "Inspire abrindo o peito e olhando para a frente.",
+            "Expire arredondando as costas. Faça 8 repetições lentas."
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Postura",
+      "slug": "postura",
+      "imagem": "imagens/ex-afundo.png",
+      "descricao": "Exercícios simples para aliviar a tensão do pescoço e dos ombros e melhorar a postura no dia a dia.",
+      "exercicios": [
+        {
+          "nome": "Alongamento do pescoço",
+          "duracao": "3 min",
+          "nivel": "Muito leve",
+          "passos": [
+            "Sentado, incline a orelha em direção ao ombro, sem forçar.",
+            "Segure por 15 segundos respirando devagar.",
+            "Troque de lado. Faça 3 vezes para cada lado."
+          ]
+        },
+        {
+          "nome": "Abrir o peito",
+          "duracao": "3 min",
+          "nivel": "Leve",
+          "passos": [
+            "Fique em pé ou sentado e apoie as mãos na lombar.",
+            "Leve os cotovelos suavemente para trás.",
+            "Segure 10 segundos e repita 5 vezes."
+          ]
+        },
+        {
+          "nome": "Encostar na parede",
+          "duracao": "2 min",
+          "nivel": "Leve",
+          "passos": [
+            "Encoste costas, cabeça e calcanhares na parede.",
+            "Mantenha o queixo levemente recolhido.",
+            "Fique assim por 30 segundos, respirando normalmente."
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Em dupla",
+      "slug": "em-dupla",
+      "imagem": "imagens/ex-dupla.png",
+      "descricao": "Atividades para fazer com um familiar ou amigo. Mais diversão, mais motivação e mais segurança.",
+      "exercicios": [
+        {
+          "nome": "Passe a bola",
+          "duracao": "5 min",
+          "nivel": "Leve",
+          "passos": [
+            "Sentem-se de frente, um para o outro, a cerca de um metro.",
+            "Passem uma bola leve de um para o outro.",
+            "Façam 20 passes, alternando as mãos."
+          ]
+        },
+        {
+          "nome": "Espelho de movimentos",
+          "duracao": "4 min",
+          "nivel": "Muito leve",
+          "passos": [
+            "Uma pessoa faz um movimento lento com os braços.",
+            "A outra imita como se fosse um espelho.",
+            "Troquem de papel a cada minuto."
+          ]
+        },
+        {
+          "nome": "Caminhada de braços dados",
+          "duracao": "5 min",
+          "nivel": "Leve",
+          "passos": [
+            "Fiquem lado a lado, de braços dados, em local plano.",
+            "Caminhem em passos curtos e firmes.",
+            "Façam pausas para respirar sempre que quiserem."
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Mobilidade",
+      "slug": "mobilidade",
+      "imagem": "imagens/ex-agachamento.png",
+      "descricao": "Movimentos para articulações mais livres: ombros, tornozelos e pernas prontos para o dia.",
+      "exercicios": [
+        {
+          "nome": "Círculos de ombros",
+          "duracao": "2 min",
+          "nivel": "Muito leve",
+          "passos": [
+            "Sentado, deixe os braços soltos ao lado do corpo.",
+            "Faça 8 círculos grandes com os ombros para trás.",
+            "Depois faça 8 círculos para a frente."
+          ]
+        },
+        {
+          "nome": "Rotação de tornozelos",
+          "duracao": "3 min",
+          "nivel": "Muito leve",
+          "passos": [
+            "Sentado, estenda uma perna à frente, com apoio.",
+            "Gire o pé desenhando círculos, 8 vezes para cada lado.",
+            "Troque de perna."
+          ]
+        },
+        {
+          "nome": "Marcha sentada",
+          "duracao": "4 min",
+          "nivel": "Leve",
+          "passos": [
+            "Sente-se com a coluna ereta e os pés no chão.",
+            "Levante um joelho de cada vez, como se caminhasse.",
+            "Faça 20 passos em ritmo confortável."
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Relaxamento",
+      "slug": "relaxamento",
+      "imagem": "imagens/ex-alongamento-dupla.png",
+      "descricao": "Pausas para soltar o corpo, acalmar a mente e terminar o dia com mais tranquilidade.",
+      "exercicios": [
+        {
+          "nome": "Soltar os ombros",
+          "duracao": "3 min",
+          "nivel": "Muito leve",
+          "passos": [
+            "Sentado, suba os ombros em direção às orelhas ao inspirar.",
+            "Solte de uma vez ao expirar, com um suspiro.",
+            "Repita 8 vezes."
+          ]
+        },
+        {
+          "nome": "Relaxamento do corpo",
+          "duracao": "6 min",
+          "nivel": "Muito leve",
+          "passos": [
+            "Deite-se ou sente-se confortavelmente e feche os olhos.",
+            "Do pé até a cabeça, aperte cada parte do corpo por 3 segundos e solte.",
+            "Termine com 5 respirações profundas."
+          ]
+        },
+        {
+          "nome": "Respiração com mãos no abdômen",
+          "duracao": "4 min",
+          "nivel": "Muito leve",
+          "passos": [
+            "Apoie uma mão na barriga e outra no peito.",
+            "Inspire de modo que a barriga suba mais que o peito.",
+            "Solte o ar devagar. Repita por 3 minutos."
+          ]
+        }
+      ]
+    }
+  ]
+}
